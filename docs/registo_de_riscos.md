@@ -1,23 +1,23 @@
-# Registo de Riscos do Projeto (E1 — Visão e Plano)
+# Registo de Riscos do Projeto (E2 — Requisitos e Plano Atualizado)
 ## Sistema Universitário de Gestão e Agendamento de Salas
 
 ---
 
 ## 1. Introdução e Metodologia
 
-Este documento formaliza o processo contínuo de gestão de riscos do sistema de gestão e agendamento de salas universitárias, identificando e gerindo eventos incertos futuros com potencial para afetar os objetivos de prazo, orçamento, qualidade, segurança ou taxa de adoção do produto.
+Este documento formaliza o processo contínuo de gestão de riscos do sistema de gestão e agendamento de salas universitárias, identificando eventos que podem afetar o cumprimento dos requisitos essenciais (*Must Have*), a qualidade técnica do código ou o prazo semestral do projeto. O registo é revisto em cada *Sprint Planning* e Retrospetiva, em coerência com a [Visão do Sistema](visao_do_sistema.md), o [Product Backlog](product_backlog.md) e o [Modelo de Processo](modelo_de_processo.md).
 
 ### 1.1. Escalas de Avaliação
 
 #### Probabilidade
-- **Baixa (1):** Improvável de ocorrer durante o ciclo de desenvolvimento e lançamento.
+- **Baixa (1):** Improvável de ocorrer durante o ciclo de desenvolvimento e utilização prevista.
 - **Média (2):** Evento plausível com probabilidade moderada de manifestação.
 - **Alta (3):** Forte probabilidade de ocorrência sem a aplicação de medidas preventivas ativas.
 
 #### Impacto
 - **Baixo / Insignificante (1):** Desvios mínimos ou perturbações negligenciáveis, sem degradação das funções críticas de agendamento.
 - **Moderado (2):** Degradação temporária de funcionalidades ou atrasos contornáveis no fluxo de trabalho.
-- **Alto / Catastrófico (3):** Bloqueio de atividades letivas presenciais, conflitos graves de horários, brechas de segurança ou paragem crítica do sistema.
+- **Alto / Catastrófico (3):** Conflitos graves de horários (*double-booking*), falha nas regras de prioridade entre perfis, brechas de controlo de acesso ou incumprimento do núcleo essencial na entrega.
 
 #### Matriz de Nível de Risco Global (Probabilidade × Impacto)
 
@@ -29,22 +29,20 @@ Este documento formaliza o processo contínuo de gestão de riscos do sistema de
 
 - **Baixo (1–2):** Risco aceitável com monitorização periódica regular.
 - **Moderado (3–4):** Exige medidas preventivas ativas e plano de contingência preparado.
-- **Alto (6–9):** Prioridade crítica de gestão; requer intervenção arquitetural ou de processo imediata.
+- **Alto (6–9):** Prioridade crítica de gestão; requer intervenção imediata nas tarefas do Sprint.
 
 ---
 
 ### 1.2. Tipologia de Estratégias de Gestão de Risco
-- **Evitar:** Eliminar a causa-raiz ou redesenhar a arquitetura e fluxos de negócio para mitigar o risco.
+- **Evitar:** Eliminar a causa-raiz ou ajustar a arquitetura e as regras de negócio para impedir a ocorrência do risco.
 - **Mitigar:** Implementar ações preventivas para diminuir a probabilidade de ocorrência ou atenuar o impacto caso ocorra.
-- **Transferir:** Alocar a responsabilidade operacional ou de suporte a serviços externos ou entidades terceiras.
-- **Aceitar:** Reconhecer a possibilidade do risco e definir um plano de contingência acionável caso se justifique pelo custo/benefício.
+- **Transferir:** Alocar a responsabilidade operacional ou técnica a terceiros (não aplicável aos riscos internos de desenvolvimento desta equipa).
+- **Aceitar:** Reconhecer a possibilidade do risco e definir um plano de contingência acionável caso se justifique.
 
 ---
 
 ### 1.3. Abordagem aos Riscos de Inteligência Artificial
-O projeto enquadra o uso de Inteligência Artificial em duas vertentes complementares:
-1. **IA no Produto (Assistente de Agendamento):** Tratado através de arquitetura determinística RAG com *Tool Calling/Function Calling*. A IA atua unicamente como interface de linguagem natural, enquanto a verificação de disponibilidade, regras de negócio e escrita na base de dados permanecem sob controlo exclusivo de APIs determinísticas.
-2. **IA no Processo de Desenvolvimento:** Mitigado por políticas rigorosas de desenvolvimento seguro, *Code Review* obrigatório por pares humanos para qualquer código assistido por IA e validação automatizada em esteira de CI/CD (testes unitários, de integração e ferramentas SAST).
+O sistema final **não** integra funcionalidades ou assistentes de IA no produto. A utilização de Inteligência Artificial restringe-se exclusivamente ao **processo de desenvolvimento** (geração assistida de código, rascunhos de testes e apoio à documentação), sendo controlada pelas regras da *Definition of Done* definidas no [Modelo de Processo](modelo_de_processo.md): revisão humana obrigatória por outro elemento da equipa, aplicação de TDD para regras críticas de domínio e validação automatizada antes de aceitar alterações na branch principal.
 
 ---
 
@@ -52,125 +50,125 @@ O projeto enquadra o uso de Inteligência Artificial em duas vertentes complemen
 
 | ID | Título do Risco | Categoria | Probabilidade | Impacto | Nível Global | Estratégia | Responsável |
 |:---|:---|:---|:---:|:---:|:---:|:---:|:---|
-| **R-01** | Concorrência e *race conditions* em reservas de última hora | Tecnológico / Concorrência | Alta | Alto | **Alto** | Evitar | Arquiteto de Software |
-| **R-02** | Conflito de prioridades entre perfis (Docente vs. Aluno) | Regras de Negócio / Stakeholders | Média | Alto | **Alto** | Mitigar | Analista de Requisitos |
-| **R-03** | Instabilidade ou dessincronização do ERP académico | Dependência Externa / Integração | Média | Alto | **Alto** | Mitigar | Engenheiro de Integração |
-| **R-04** | Alucinações e reservas inválidas pelo assistente de IA | Risco de IA (Produto) | Média | Moderado | **Moderado** | Evitar | Engenheiro de IA / QA |
-| **R-05** | Vulnerabilidades em código gerado por assistentes de IA | Risco de IA (Desenvolvimento) | Alta | Alto | **Alto** | Mitigar | Tech Lead / Qualidade |
-| **R-06** | Inconsistência entre recursos registados e estado real das salas | Operacional / Integridade de Dados | Média | Moderado | **Moderado** | Mitigar | Administrador de Sistemas |
-| **R-07** | Degradação de desempenho em picos sazonais de exames | Tecnológico / Desempenho | Alta | Moderado | **Alto** | Mitigar | Arquiteto de Software / DevOps |
-| **R-08** | Resistência de secretarias e departamentos ao fluxo digital | Organizacional / Gestão da Mudança | Média | Moderado | **Moderado** | Mitigar | Gestor de Mudança / PO |
+| **R-01** | Concorrência e sobreposição em reservas simultâneas (*US03*, *US04*) | Técnico / Concorrência | Alta | Alto | **Alto** | Evitar | Matheus Alves |
+| **R-02** | Falha na regra de prioridade (Docente > Aluno) e na notificação interna (*US04*, *US05*) | Regras de Negócio | Média | Alto | **Alto** | Mitigar | Daniel BC |
+| **R-03** | Código gerado por IA com erros em conflitos de horário e casos de fronteira | Risco de IA (Desenvolvimento) | Alta | Alto | **Alto** | Mitigar | Gabriel Reis |
+| **R-04** | Testes gerados por IA escritos à medida do código em vez dos critérios de aceitação | Risco de IA (Desenvolvimento) | Média | Alto | **Alto** | Evitar | Miguel Laria |
+| **R-05** | Vulnerabilidades de controlo de acesso e dependências inventadas em código gerado por IA | Risco de IA (Desenvolvimento) | Média | Alto | **Alto** | Mitigar | Matheus Alves |
+| **R-06** | Edição de salas pelo Administrador invalidar reservas futuras ativas (*US01*) | Integridade de Dados | Média | Moderado | **Moderado** | Mitigar | Daniel BC |
+| **R-07** | Alterações tardias ou ambiguidade nas regras de prioridade e cancelamento (*US04*, *US06*) | Requisitos / Processo | Média | Moderado | **Moderado** | Mitigar | Miguel Laria |
+| **R-08** | Atraso no desenvolvimento e risco de não fechar o núcleo *Must Have* (*US01*–*US05*) | Gestão / Prazo | Média | Alto | **Alto** | Mitigar | Gabriel Reis |
 
 ---
 
 ## 3. Fichas Detalhadas de Risco
 
-### [R-01] Concorrência e *Race Conditions* em Reservas Simultâneas de Última Hora
-- **Categoria:** Risco Tecnológico / Concorrência e Transações
-- **Descrição:** Dois ou mais utilizadores (como delegados de turma ou docentes) tentarem reservar a mesma sala ou laboratório informático exatamente no mesmo segundo para um horário de elevada procura, resultando em sobreposição (*double-booking*) se o sistema não isolar adequadamente as transações concorrentes na base de dados.
+### [R-01] Concorrência e Sobreposição em Reservas Simultâneas (*US03*, *US04*)
+- **Categoria:** Técnico / Concorrência e Transações
+- **Descrição:** Dois utilizadores tentarem reservar a mesma sala para intervalos horários coincidentes ao mesmo tempo, provocando dupla reserva (*double-booking*) caso a verificação de disponibilidade e a gravação na base de dados não sejam atómicas.
 - **Probabilidade:** Alta
-- **Impacto:** Alto (Inviabiliza a utilização da sala e gera conflito institucional no local)
+- **Impacto:** Alto (Inviabiliza o objetivo principal do sistema e gera conflitos de ocupação no espaço físico)
 - **Nível de Risco:** **Alto**
 - **Estratégia:** **Evitar**
 - **Plano de Mitigação:**
-  - **Ações Preventivas:** Utilização de mecanismos de bloqueio pessimista ou transações com isolamento *Serializable* na alocação do intervalo temporal; introdução de reserva temporária (*lease lock* de 3 minutos via Redis) enquanto o requerente preenche o formulário final.
-  - **Plano de Contingência:** Mecanismo automático de desempate transacional que notifica de imediato o segundo utilizador com opções de salas equivalentes livres no mesmo pavilhão/bloco.
-- **Responsável:** Arquiteto de Software / Lead Backend
+  - **Ações Preventivas:** Executar a verificação de conflitos de horário e a criação da reserva dentro de uma transação atómica na base de dados (com nível de isolamento adequado ou bloqueio do registo da sala durante a operação).
+  - **Plano de Contingência:** Caso ocorra rejeição por conflito concorrente, devolver mensagem clara ao segundo utilizador e redirecioná-lo para a pesquisa de salas livres no mesmo horário (*US02*).
+- **Responsável:** Matheus Alves
 
 ---
 
-### [R-02] Conflito de Prioridades e Sobreposição de Perfis (Docente vs. Aluno)
-- **Categoria:** Conflito de Stakeholders / Regras de Negócio
-- **Descrição:** Necessidade urgente de um docente ou da secretaria agendar uma aula de reposição ou avaliação intercalar numa sala previamente reservada por alunos para trabalho de grupo, gerando indefinição de autoridade e insatisfação entre membros da comunidade universitária.
+### [R-02] Falha na Regra de Prioridade (Docente > Aluno) e na Notificação Interna (*US04*, *US05*)
+- **Categoria:** Regras de Negócio / Domínio
+- **Descrição:** Ao um Professor reservar uma sala já ocupada por um Aluno (*US04*), o sistema permitir incorretamente a sobreposição sobre outro Professor, não cancelar corretamente a reserva do Aluno afetado, ou falhar a emissão do alerta na área de notificações internas da aplicação (*US05*).
 - **Probabilidade:** Média
-- **Impacto:** Alto
+- **Impacto:** Alto (Compromete a principal regra de negócio do sistema e deixa o estudante sem aviso atempado)
 - **Nível de Risco:** **Alto**
 - **Estratégia:** **Mitigar**
 - **Plano de Mitigação:**
-  - **Ações Preventivas:** Definição explícita de uma matriz RBAC (*Role-Based Access Control*) com níveis de precedência (Aulas Oficiais > Avaliações > Eventos Departamentais > Reservas de Estudantes) e prazos mínimos de cancelamento com aviso prévio (24 horas).
-  - **Plano de Contingência:** Realocação algorítmica automática da reserva dos alunos para outra sala de capacidade idêntica, acompanhada de notificação imediata por e-mail e push notification com pedido de confirmação.
-- **Responsável:** Analista de Requisitos / Gestor de Produto
+  - **Ações Preventivas:** Separar explicitamente a validação de permissões por perfil (Aluno, Professor, Administrador) no backend; garantir que a sobreposição docente e a criação da notificação interna para o aluno afetado ocorrem na mesma transação lógica.
+  - **Plano de Contingência:** Registar em log todas as sobreposições de reserva e disponibilizar consulta direta do estado das reservas próprias (*US06*) para que o aluno confirme se a marcação continua ativa.
+- **Responsável:** Daniel BC
 
 ---
 
-### [R-03] Falhas de Sincronização ou Indisponibilidade do Sistema Académico Legado
-- **Categoria:** Dependência Externa / Integração
-- **Descrição:** A API de horários e matrículas da universidade apresentar instabilidade, alterações no esquema de dados ou lentidão extrema, provocando dessincronização entre as turmas oficiais curriculares e os blocos de horário disponíveis no sistema de salas.
-- **Probabilidade:** Média
-- **Impacto:** Alto
-- **Nível de Risco:** **Alto**
-- **Estratégia:** **Mitigar**
-- **Plano de Mitigação:**
-  - **Ações Preventivas:** Criação de camada de abstração com *Circuit Breaker*, cache local sincronizada via *jobs* agendados fora das horas de ponta e validação estrita de esquemas de dados com JSON Schema / Pydantic.
-  - **Plano de Contingência:** Ativação automática de "Modo Resiliente Offline", informando no cabeçalho do sistema a data/hora do último catálogo sincronizado enquanto novas tentativas assíncronas são geridas em fila (*retry queue* com *backoff* exponencial).
-- **Responsável:** Engenheiro de Integração / DevOps
-
----
-
-### [R-04] Alucinações e Sugestões Inválidas do Assistente de Agendamento por IA
-- **Categoria:** Risco de IA (Produto / Funcionalidade)
-- **Descrição:** O assistente conversacional inteligente sugerir salas com capacidade insuficiente, ignorar restrições físicas (acessibilidade para pessoas com mobilidade reduzida, ausência de tomadas elétricas ou projetor) ou assumir horários fora do expediente do campus devido a alucinações de LLM ou ambiguidades no diálogo.
-- **Probabilidade:** Média
-- **Impacto:** Moderado
-- **Nível de Risco:** **Moderado**
-- **Estratégia:** **Evitar**
-- **Plano de Mitigação:**
-  - **Ações Preventivas:** O modelo de IA não toma decisões finais de reserva nem acede à base de dados para escrita; atua estritamente via *Function Calling*, limitando-se a extrair parâmetros (data, intervalo, recursos pretendidos). A validação das regras de negócio é 100% determinística através das APIs centrais.
-  - **Plano de Contingência:** Obrigatoriedade de confirmação visual através de um ecrã de revisão (*Human-in-the-Loop*), onde o utilizador valida explicitamente a sala e o horário propostos antes de qualquer gravação no sistema.
-- **Responsável:** Engenheiro de IA / Especialista em QA
-
----
-
-### [R-05] Introdução de Falhas de Segurança e Lógica em Código Gerado por IA
+### [R-03] Código Gerado por IA com Erros em Conflitos de Horário e Casos de Fronteira
 - **Categoria:** Risco de IA (Processo de Desenvolvimento)
-- **Descrição:** A utilização de ferramentas geradoras de código (como GitHub Copilot ou modelos generativos) durante o desenvolvimento introduzir vulnerabilidades de segurança (ex.: *IDOR*, *SQL Injection*, falhas de autenticação em rotas sensíveis ou validações deficientes de parâmetros de reserva).
+- **Descrição:** Ferramentas de IA gerarem lógica aparentemente funcional para deteção de sobreposição de horários, mas com falhas subtis em casos de fronteira — por exemplo, bloquear reservas contíguas válidas (`10:00–11:00` e `11:00–12:00` por uso incorreto de `<=` em vez de `<`), ignorar reservas que englobam totalmente outra, ou falhar na ordenação de datas/horas.
 - **Probabilidade:** Alta
-- **Impacto:** Alto
+- **Impacto:** Alto (Produz falsos conflitos ou permite sobreposições reais no núcleo do sistema)
 - **Nível de Risco:** **Alto**
 - **Estratégia:** **Mitigar**
 - **Plano de Mitigação:**
-  - **Ações Preventivas:** Política formal de revisão de código obrigatória (*Code Review* com aprovação de pelo menos um revisor sénior humano); integração no pipeline de CI/CD de ferramentas de análise estática e de segurança (SAST) como SonarQube ou Semgrep; exigência de cobertura mínima de testes unitários para toda a lógica de negócio.
-  - **Plano de Contingência:** Auditorias regulares de segurança e execução de testes de penetração específicos focados nas rotas de autenticação, reservas e atribuição de permissões antes de cada marco de entrega (E2 e E3).
-- **Responsável:** Tech Lead / Engenheiro de Qualidade de Software
+  - **Ações Preventivas:** Aplicar TDD na lógica de conflitos e prioridades: escrever primeiro os testes unitários para todos os cenários de fronteira (intervalo igual, contíguo, parcial à esquerda/direita, contido e envolvente) antes de aceitar código assistido por IA; revisão linha a linha em *Pull Request*.
+  - **Plano de Contingência:** Sempre que um defeito de horário for detetado em testes ou *Sprint Review*, adicionar um novo caso de teste de regressão antes de corrigir a função de validação.
+- **Responsável:** Gabriel Reis
 
 ---
 
-### [R-06] Inconsistência entre Atributos Físicos Registados e Estado Real das Salas
-- **Categoria:** Operacional / Integridade de Dados
-- **Descrição:** Uma sala ser reservada assumindo a presença de equipamentos específicos (como projetor interativo, sistema de ar condicionado ou 30 computadores funcionais) e o utilizador deparar-se com equipamentos inoperacionais ou sala trancada para manutenção não registada.
+### [R-04] Testes Gerados por IA Escritos à Medida do Código em vez dos Critérios de Aceitação
+- **Categoria:** Risco de IA (Processo de Desenvolvimento)
+- **Descrição:** A equipa utilizar IA para gerar os testes automáticos a partir do código já implementado, resultando em testes que apenas confirmam o comportamento atual (eventualmente errado) em vez de verificarem os critérios de aceitação das *User Stories* (`US01`–`US07`), criando falsa confiança na cobertura de testes.
 - **Probabilidade:** Média
-- **Impacto:** Moderado
-- **Nível de Risco:** **Moderado**
-- **Estratégia:** **Mitigar**
+- **Impacto:** Alto (Defeitos críticos nas regras de reserva e prioridade passam despercebidos até à entrega ou defesa)
+- **Nível de Risco:** **Alto**
+- **Estratégia:** **Evitar**
 - **Plano de Mitigação:**
-  - **Ações Preventivas:** Módulo administrativo rápido para equipas de suporte técnico e portaria sinalizarem avarias ou manutenções pontuais com desativação temporária dos recursos afetados; funcionalidade de *check-in* rápido via QR Code na entrada da sala.
-  - **Plano de Contingência:** Ao ser reportada avaria crítica num recurso, o sistema envia um alerta prioritário a todos os utilizadores com reservas futuras dependentes dessa característica, sugerindo realocação proativa.
-- **Responsável:** Administrador de Sistemas / Apoio ao Utilizador
+  - **Ações Preventivas:** Redigir os casos de teste a partir dos critérios de aceitação do [Product Backlog](product_backlog.md) e **não** a partir da implementação; exigir que a revisão do *Pull Request* seja feita por um membro diferente de quem gerou o código/testes, validando explicitamente as asserções dos testes.
+  - **Plano de Contingência:** Realizar sessões de testes exploratórios manuais em equipa antes de cada *Sprint Review* para cruzar o comportamento real da interface com o backlog.
+- **Responsável:** Miguel Laria
 
 ---
 
-### [R-07] Degradação de Desempenho e Indisponibilidade em Picos Sazonais
-- **Categoria:** Tecnológico / Desempenho e Escalabilidade
-- **Descrição:** Picos severos de acessos em simultâneo (ex.: primeiro dia de aulas de cada semestre ou abertura do agendamento de gabinetes de estudo para épocas de exames) provocarem latência excessiva, erros de *timeout* ou indisponibilidade da aplicação.
-- **Probabilidade:** Alta
-- **Impacto:** Moderado
+### [R-05] Vulnerabilidades de Controlo de Acesso e Dependências Inventadas em Código Gerado por IA
+- **Categoria:** Risco de IA (Processo de Desenvolvimento)
+- **Descrição:** Código gerado por assistentes de IA omitir validações de perfil no servidor (permitindo, por exemplo, que um Aluno invoque ações exclusivas de Professor na `US04` ou de Administrador na `US01`), introduzir consultas inseguras à base de dados ou sugerir bibliotecas/pacotes inexistentes ou incompatíveis (*hallucinated packages*).
+- **Probabilidade:** Média
+- **Impacto:** Alto (Quebra de integridade entre perfis ou falhas de compilação/segurança na entrega)
 - **Nível de Risco:** **Alto**
 - **Estratégia:** **Mitigar**
 - **Plano de Mitigação:**
-  - **Ações Preventivas:** Criação de índices específicos nas tabelas de reservas por data, hora e sala; camada de *caching* distribuída (Redis) para a consulta de disponibilidade pública; realização de testes de stress automatizados (K6 ou JMeter) simulando 3× o tráfego estimado.
-  - **Plano de Contingência:** Arquitetura com contentorização preparada para escalonamento horizontal e ativação de *rate limiting* e fila de espera virtual caso a taxa de requisições exceda a capacidade do nó principal.
-- **Responsável:** Arquiteto de Software / DevOps
+  - **Ações Preventivas:** Proibir a adição de dependências sugeridas por IA sem verificação prévia no repositório oficial da linguagem/framework; validar obrigatoriamente o papel do utilizador autenticado em todos os *endpoints* críticos e executar testes negativos de autorização (ex.: Aluno a tentar criar sala ou sobrepor reserva).
+  - **Plano de Contingência:** Reverter o *commit* ou *Pull Request* problemático e reimplementar manualmente a validação de permissões afetada antes do fecho do Sprint.
+- **Responsável:** Matheus Alves
 
 ---
 
-### [R-08] Resistência de Secretarias e Departamentos ao Novo Fluxo de Trabalho
-- **Categoria:** Organizacional / Gestão da Mudança e Adoção
-- **Descrição:** Funcionários das secretarias departamentais continuarem a registar marcações por canais informais (papel, e-mail direto ou telefone) sem registo centralizado, provocando desconfiança na fiabilidade do sistema e duplicidade de agendamentos no terreno.
+### [R-06] Edição de Salas pelo Administrador Invalidar Reservas Futuras Ativas (*US01*)
+- **Categoria:** Integridade de Dados / Regras de Negócio
+- **Descrição:** Um Administrador editar o catálogo de salas (*US01*) — reduzindo a lotação máxima, removendo um equipamento (ex.: projetor) ou desativando uma sala — enquanto existem reservas futuras ativas efetuadas por Alunos ou Professores que dependiam das características anteriores.
 - **Probabilidade:** Média
-- **Impacto:** Moderado
+- **Impacto:** Moderado (Inconsistência entre a reserva confirmada e as condições reais da sala)
 - **Nível de Risco:** **Moderado**
 - **Estratégia:** **Mitigar**
 - **Plano de Mitigação:**
-  - **Ações Preventivas:** Sessões práticas de demonstração focadas na redução de esforço burocrático; disponibilização de uma interface de balcão de atendimento com criação acelerada de reservas para as secretarias; diretiva institucional que define a plataforma como meio oficial único de agendamento.
-  - **Plano de Contingência:** Designação de um facilitador de apoio presencial durante as primeiras duas semanas de adoção para suporte imediato às equipas de secretaria.
-- **Responsável:** Gestor de Mudança / Product Owner
+  - **Ações Preventivas:** Antes de confirmar alterações destrutivas ou redução de lotação/equipamentos numa sala, o sistema verifica se existem reservas futuras ativas e apresenta aviso ao Administrador, exigindo confirmação explícita ou bloqueando a remoção direta enquanto houver marcações futuras.
+  - **Plano de Contingência:** Caso a alteração seja confirmada, gerar notificação interna na plataforma aos utilizadores com reservas futuras nessa sala para que possam reagendar (*US02*, *US03*, *US04*).
+- **Responsável:** Daniel BC
+
+---
+
+### [R-07] Alterações Tardias ou Ambiguidade nas Regras de Prioridade e Cancelamento (*US04*, *US06*)
+- **Categoria:** Requisitos / Gestão do Processo
+- **Descrição:** Indefinições sobre detalhes das regras de negócio — como limite máximo de reservas ativas por aluno (*US03*), antecedência mínima para cancelamento (*US06*) ou critérios exatos de sobreposição (*US04*) — provocarem retrabalho significativo caso mudem a meio de um Sprint.
+- **Probabilidade:** Média
+- **Impacto:** Moderado (Desperdício de tempo de desenvolvimento e degradação da arquitetura por alterações sucessivas)
+- **Nível de Risco:** **Moderado**
+- **Estratégia:** **Mitigar**
+- **Plano de Mitigação:**
+  - **Ações Preventivas:** Isolar as regras de negócio (limites, prazos e precedência entre perfis) em módulos/serviços dedicados, separados da camada de interface; qualquer alteração de regra só entra no Sprint seguinte após atualização do critério de aceitação no backlog (conforme [Modelo de Processo](modelo_de_processo.md) §4.5).
+  - **Plano de Contingência:** Realizar *refactoring* focado no módulo de regras no início do Sprint seguinte e atualizar os testes automatizados correspondentes.
+- **Responsável:** Miguel Laria
+
+---
+
+### [R-08] Atraso no Desenvolvimento e Risco de Não Fechar o Núcleo *Must Have* (*US01*–*US05*)
+- **Categoria:** Gestão de Projeto / Prazo e Âmbito
+- **Descrição:** Subestimação do esforço necessário para implementar ponta a ponta a lógica de conflitos, prioridades e testes num semestre curto, colocando em risco a conclusão estável das 5 histórias essenciais (*Must Have*) até às entregas E3 e E4.
+- **Probabilidade:** Média
+- **Impacto:** Alto (Entrega de um sistema incompleto ou sem validação ponta a ponta dos fluxos principais)
+- **Nível de Risco:** **Alto**
+- **Estratégia:** **Mitigar**
+- **Plano de Mitigação:**
+  - **Ações Preventivas:** Seguir estritamente a priorização MoSCoW do [Product Backlog](product_backlog.md), implementando primeiro `US01` a `US05` de forma vertical (interface + lógica + persistência + testes) antes de iniciar itens *Should Have* (`US06`) ou *Could Have* (`US07`).
+  - **Plano de Contingência:** Caso ocorra atraso em algum Sprint, congelar o desenvolvimento de `US06` e `US07` e concentrar toda a equipa na estabilização e cobertura de testes do núcleo `US01`–`US05`.
+- **Responsável:** Gabriel Reis
