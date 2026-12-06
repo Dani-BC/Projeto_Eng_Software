@@ -1,13 +1,13 @@
-# 9. Requisitos Rejeitados e Reescritos
+# 6. Requisitos Rejeitados e Reescritos
 
 **Projeto:** Reserva de salas da Faculdade
 **Entrega:** E2 — Requisitos e modelação (ficheiro: `docs/requisitos_rejeitados.md`)
 
-## 9.1 Como usámos a IA
+## 6.1 Como usámos a IA
 
 Pedimos a um assistente de IA uma primeira lista de requisitos a partir da visão e do backlog da E1. Cada requisito proposto foi revisto pelo grupo com quatro perguntas:
 
-1. **Está dentro do âmbito?** Respeita as exclusões da visão (ponto 1.3)?
+1. **Está dentro do âmbito?** Respeita as exclusões da visão (secção 1.3)?
 2. **É verificável?** Conseguimos escrever um teste que passa ou falha sem discussão?
 3. **É claro?** Duas pessoas diferentes implementariam a mesma coisa?
 4. **Está certo?** Está de acordo com as regras do domínio e com o que os stakeholders pediram?
@@ -16,12 +16,12 @@ Se a resposta a alguma pergunta foi "não", o requisito foi **rejeitado** ou **r
 
 ---
 
-## 9.2 Lista de requisitos rejeitados ou reescritos
+## 6.2 Lista de requisitos rejeitados ou reescritos
 
 | # | Requisito proposto pela IA | Decisão | Razão | Versão final |
 |---|---|---|---|---|
 | **REJ01** | "O sistema deve ser rápido e ter uma interface intuitiva e fácil de usar." | Reescrito | **Ambíguo e não verificável.** "Rápido", "intuitivo" e "fácil" não têm um valor que se possa medir; nenhum teste consegue dizer se passou ou falhou. | RNF03 (95 % das pesquisas em ≤ 2 s com 100 salas e 10 000 reservas) e RNF08 (4 em 5 utilizadores reservam uma sala em ≤ 3 min sem ajuda). |
-| **REJ02** | "Quando um docente se sobrepõe a uma reserva, o sistema deve enviar ao aluno um email e uma notificação push." | Reescrito | **Fora do âmbito.** A visão (1.3) exclui explicitamente email, SMS e outros canais externos. O mesmo erro aparecia no registo de riscos da E1 (R-02). | RF09 e RF10: notificação interna, visível na área de notificações da aplicação. |
+| **REJ02** | "Quando um docente se sobrepõe a uma reserva, o sistema deve enviar ao aluno um email e uma notificação push." | Reescrito | **Fora do âmbito.** A visão (1.3) exclui explicitamente email, SMS e outros canais externos. | RF09 e RF10: notificação interna, visível na área de notificações da aplicação. |
 | **REJ03** | "O sistema deve realocar automaticamente a reserva do aluno afetado para outra sala com capacidade idêntica." | Rejeitado | **Errado para o domínio.** O sistema não sabe de que equipamentos ou localização o aluno precisa, por isso pode escolher uma sala que não lhe serve, sem o aluno pedir. Também não está garantido que exista uma sala livre. | Substituído pela opção "Procurar alternativa" (RF09 CA3): o aluno escolhe a nova sala com a pesquisa já preenchida. |
 | **REJ04** | Critério de aceitação da US04 (E1): "Cancela/desloca automaticamente a reserva do aluno afetado." | Reescrito | **Ambíguo.** "Cancela/desloca" descreve dois comportamentos diferentes, e não diz o que acontece com sobreposições parciais nem com vários alunos afetados. | RF08 CA2: todas as reservas de alunos sobrepostas (incluindo parcialmente) são canceladas por inteiro e ficam no estado *Cancelada por prioridade docente*. |
 | **REJ05** | Critério de aceitação da US03 (E1): "Aplica regras de negócio (ex.: limite máximo de reservas ativas por aluno)." | Reescrito | **Não verificável.** "Ex.: limite máximo" não diz qual é o limite nem que outras regras existem. Não se consegue escrever o teste. | RN01 a RN04 com valores concretos (ex.: máximo de 3 reservas ativas) e RF06 CA3 e CA4. |
@@ -35,7 +35,7 @@ Se a resposta a alguma pergunta foi "não", o requisito foi **rejeitado** ou **r
 
 ---
 
-## 9.3 Resumo
+## 6.3 Resumo
 
 | Razão | Requisitos |
 |---|---|

@@ -22,7 +22,7 @@
 A escolha parte das três dificuldades principais do domínio: **conflitos de horário, prioridades e cancelamentos**.
 
 ### a) As regras de prioridade ainda não são conhecidas
-O sistema só funciona se soubermos quem ganha quando dois pedidos disputam a mesma sala (aula curricular, exame, reunião, evento de associação de estudantes). Essas regras vão ser negociadas com stakeholders que têm interesses opostos. Por exemplo, os docentes querem reservar com meses de antecedência e os serviços querem libertar as salas à semana. Este conflito está identificado na análise de stakeholders (ponto 2).
+O sistema só funciona se soubermos quem ganha quando dois pedidos disputam a mesma sala (aula curricular, exame, reunião, evento de associação de estudantes). Essas regras vão ser negociadas com stakeholders que têm interesses opostos. Por exemplo, os docentes querem reservar com meses de antecedência e os serviços querem libertar as salas à semana. Este conflito está identificado na análise de stakeholders (secção 2.3).
 
 Requisitos que só se compreendem a negociar não podem ficar fechados num documento no início. Num processo iterativo, a primeira versão serve para **validar** esses requisitos (a aula 3 refere isto expressamente), e cada Sprint Review permite ajustar a ordem de prioridade com quem decide.
 
@@ -41,7 +41,7 @@ Alunos, docentes e serviços académicos são utilizadores reais e acessíveis. 
 Temos um prazo fixo e curto, e uma equipa de estudantes. Isto favorece **âmbito variável** (a característica ágil de fixar prazo e custo e ajustar o que se entrega): se faltar tempo, adiamos os itens *Could* e nunca a qualidade nem a funcionalidade *Must*. Ao fim de cada Sprint existe sempre uma versão utilizável, o que protege o grupo de chegar ao fim com um sistema incompleto.
 
 ### f) Uso de IA no desenvolvimento
-O grupo usa IA para gerar código e rascunhos de histórias. A aula 4 alerta que, quando gerar código fica barato, **verificar** passa a ser o passo crítico. Por isso a nossa Definition of Done inclui: código gerado por IA lido e revisto por uma pessoa, testes automáticos a passar e pull request aprovado por outro membro. O TDD funciona como barreira: o teste é escrito por quem conhece a regra (por exemplo, "duas reservas não podem sobrepor-se") e valida o que a IA gerou. Isto responde diretamente aos riscos ligados à IA do registo de riscos (ponto 3).
+O grupo usa IA para gerar código e rascunhos de histórias. A aula 4 alerta que, quando gerar código fica barato, **verificar** passa a ser o passo crítico. Por isso a nossa Definition of Done inclui: código gerado por IA lido e revisto por uma pessoa, testes automáticos a passar e pull request aprovado por outro membro. O TDD funciona como barreira: o teste é escrito por quem conhece a regra (por exemplo, "duas reservas não podem sobrepor-se") e valida o que a IA gerou. Isto responde diretamente aos riscos ligados à IA do registo de riscos (secção 3.3).
 
 ---
 
