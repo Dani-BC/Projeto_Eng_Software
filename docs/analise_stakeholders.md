@@ -1,8 +1,8 @@
-# Análise de Stakeholders
+# 2 Análise de Stakeholders
  
 Sistema web de reserva de salas da faculdade. Os stakeholders são fictícios, mas plausíveis.
  
-## 1. Identificação dos stakeholders
+## 2.1 Identificação dos stakeholders
  
 | ID | Stakeholder | Tipo |
 |----|-------------|------|
@@ -13,7 +13,7 @@ Sistema web de reserva de salas da faculdade. Os stakeholders são fictícios, m
 | S5 | Serviços Informáticos | Equipa de manutenção |
 | S6 | Fornecedor de alojamento | Fornecedor |
  
-## 2. Interesse, influência e conflitos
+## 2.2 Interesse, influência e conflitos
  
 | ID | Stakeholder | Interesse | Influência | Conflitos |
 |----|-------------|-----------|------------|-----------|
@@ -31,7 +31,7 @@ Sistema web de reserva de salas da faculdade. Os stakeholders são fictícios, m
 | **Influência alta** | S2, S5: manter satisfeito | S1: gerir de perto |
 | **Influência baixa** | S6: monitorizar | S3, S4: manter informado |
  
-## 3. Expectativas e posição face ao sistema
+## 2.3 Expectativas e posição face ao sistema
  
 | ID | Necessidades | Preocupações | Impacto do sistema | Apoio ou resistência |
 |----|--------------|--------------|--------------------|----------------------|
@@ -42,7 +42,7 @@ Sistema web de reserva de salas da faculdade. Os stakeholders são fictícios, m
 | S5 | Sistema simples e seguro. | Código gerado por IA difícil de manter. | Negativo: mais um sistema para manter. | Possível resistência |
 | S6 | Uso de recursos dentro do contratado. | Picos de utilização. | Neutro. | Neutro |
  
-## 4. Gestão dos conflitos principais
+## 2.4 Gestão dos conflitos principais
  
 | Conflito | Stakeholders | Proposta |
 |----------|--------------|----------|
@@ -52,7 +52,7 @@ Sistema web de reserva de salas da faculdade. Os stakeholders são fictícios, m
 | Receio de código gerado por IA difícil de manter. | S5, equipa | Rever todo o código gerado, documentá-lo e incluir testes antes de cada entrega. |
 | Picos de utilização acima do contratado. | S5, S6 | Medir a utilização no início do semestre e ajustar o plano de alojamento se for preciso. |
  
-## 5. Plano de envolvimento
+## 2.5 Plano de envolvimento
  
 | Estratégia | Stakeholders | Formato | Frequência |
 |------------|--------------|---------|------------|
